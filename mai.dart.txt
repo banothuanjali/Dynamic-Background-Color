@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+
+void main() => runApp(MyApp());
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Dynamic Background',
+      debugShowCheckedModeBanner: false,
+      home: ColorChangerScreen(),
+    );
+  }
+}
+
+class ColorChangerScreen extends StatefulWidget {
+  @override
+  _ColorChangerScreenState createState() => _ColorChangerScreenState();
+}
+
+class _ColorChangerScreenState extends State<ColorChangerScreen> {
+  Color _bgColor1 = Colors.blueAccent;
+  Color _bgColor2 = Colors.purpleAccent;
+
+  void _changeGradient(Color color1, Color color2) {
+    setState(() {
+      _bgColor1 = color1;
+      _bgColor2 = color2;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      extendBodyBehindAppBar: true,
+      appBar: AppBar(
+        title: const Text(
+          'Dynamic Background Color',
+          style: TextStyle(
+            color: Colors.black87,
+            fontWeight: FontWeight.bold,
+            fontSize: 20,
+            shadows: [
+              Shadow(
+                blurRadius: 4,
+                color: Colors.white70,
+                offset: Offset(1, 1),
+              ),
+            ],
+          ),
+        ),
+        centerTitle: true,
+        backgroundColor: Colors.white.withOpacity(0.7),
+        elevation: 0,
+      ),
+      body: Stack(
+        children: [
+         
+          AnimatedContainer(
+            duration: const Duration(seconds: 1),
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                colors: [_bgColor1, _bgColor2],
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
+            ),
+          ),
+
+          
+          Container(
+            color: Colors.white.withOpacity(0.4),
+          ),
+
+          
+          Center(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 40),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const SizedBox(height: 100),
+                  const Text(
+                    'Choose a Color Theme',
+                    style: TextStyle(
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.black87,
+                      shadows: [
+                        Shadow(blurRadius: 10, color: Colors.white70),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 30),
+
+                  _buildColorButton(
+                    text: 'Ocean Blue',
+                    color1: Colors.blueAccent,
+                    color2: Colors.cyanAccent,
+                  ),
+                  const SizedBox(height: 15),
+
+                  _buildColorButton(
+                    text: 'Fresh Green',
+                    color1: Colors.greenAccent,
+                    color2: Colors.tealAccent,
+                  ),
+                  const SizedBox(height: 15),
+
+                  _buildColorButton(
+                    text: 'Royal Purple',
+                    color1: Colors.deepPurpleAccent,
+                    color2: Colors.pinkAccent,
+                  ),
+                  const SizedBox(height: 15),
+
+                  _buildColorButton(
+                    text: 'Sunset Orange',
+                    color1: Colors.orangeAccent,
+                    color2: Colors.redAccent,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildColorButton({
+    required String text,
+    required Color color1,
+    required Color color2,
+  }) {
+    return ElevatedButton(
+      onPressed: () => _changeGradient(color1, color2),
+      style: ElevatedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 40),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(30),
+        ),
+        backgroundColor: Colors.white,
+        shadowColor: color1,
+        elevation: 6,
+      ),
+      child: Text(
+        text,
+        style: TextStyle(
+          color: color1,
+          fontSize: 18,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
